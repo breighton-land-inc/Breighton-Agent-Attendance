@@ -149,7 +149,7 @@ function App() {
             </form>
           </div>
         </div>
-        <footer className="browser-footer">© 2026 Breighton Real Estate Group</footer>
+        <footer className="browser-footer">© 2026 Breighton Land Inc</footer>
       </div>
     </div>
   );
