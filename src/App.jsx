@@ -7,6 +7,7 @@ function App() {
     name: '',
     contactNumber: '',
     teamName: '',
+    broker: '', // Added to state for data tracking
     location: ''
   });
   const [submitted, setSubmitted] = useState(false);
@@ -14,9 +15,14 @@ function App() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const fields = Object.values(formData);
-    const filledFields = fields.filter(field => field !== '').length;
-    setProgress((filledFields / fields.length) * 100);
+    // Calculate progress based on required fields
+    const requiredFields = [formData.name, formData.contactNumber, formData.teamName, formData.location];
+    if (formData.teamName === 'Broker') {
+      requiredFields.push(formData.broker);
+    }
+    
+    const filledFields = requiredFields.filter(field => field !== '').length;
+    setProgress((filledFields / requiredFields.length) * 100);
   }, [formData]);
 
   const handleChange = (e) => {
@@ -29,8 +35,7 @@ function App() {
     setIsSubmitting(true);
     
     try {
-      // Using 'no-cors' mode is essential for Google Apps Script to avoid connection errors
-      await fetch('https://script.google.com/macros/s/AKfycbxcP7YN3ov1N9AmsPp_XGl_BgtAlKgnWBS8nGC1fvC2MeaMGxNSvGxgkl-2KaxV724O/exec', {
+      await fetch('https://script.google.com/macros/s/AKfycbyIFpN4JYj3aIifM0ewt7ngPZ8M6T9IwRjQ4v3CK9V8qOXy5g5NyF99XlIDYXvYAyVO/exec', {
         method: 'POST',
         mode: 'no-cors', 
         headers: {
@@ -55,16 +60,7 @@ function App() {
           <div className="success-icon">✓</div>
           <h1 className="form-title">Success!</h1>
           <p>Your daily log has been submitted successfully.</p>
-          <button 
-            className="submit-btn" 
-            style={{marginTop: '20px'}}
-            onClick={() => {
-              setSubmitted(false);
-              setFormData({name:'', contactNumber:'', teamName:'', location:''});
-            }}
-          >
-            Submit Another
-          </button>
+          {/* "Submit Another" button removed as requested */}
         </div>
       </div>
     );
@@ -75,13 +71,15 @@ function App() {
       <div className="progress-bar" style={{ width: `${progress}%` }}></div>
       
       <div className="viewport-content">
-        <div className="brand-header">
-          <img src={headerLogo} alt="Breighton Logo" className="logo-main" />
-        </div>
-
         <div className="form-card">
           <div className="card-top-accent"></div>
           <div className="card-padding">
+            
+            {/* Logo moved inside the form card */}
+            <div className="internal-logo-wrapper">
+              <img src={headerLogo} alt="Breighton Logo" className="logo-internal" />
+            </div>
+
             <header className="form-intro">
               <h1 className="form-title">Agent Attendance Form</h1>
               <p className="form-subtitle">Daily Log • Breighton Land Inc.</p>
@@ -106,8 +104,24 @@ function App() {
                   <option value="Alpha">Alpha</option>
                   <option value="Optimum">Optimum</option>
                   <option value="Catalyst">Catalyst</option>
+                  <option value="Broker">Broker</option>
                 </select>
               </div>
+
+              {/* Conditional Rendering: Only shows if "Broker" is selected */}
+              {formData.teamName === 'Broker' && (
+                <div className="input-block">
+                  <label>Broker Name <span className="req">*</span></label>
+                  <input 
+                    type="text" 
+                    name="broker" 
+                    placeholder="Enter broker name" 
+                    value={formData.broker} 
+                    onChange={handleChange} 
+                    required 
+                  />
+                </div>
+              )}
 
               <div className="input-block">
                 <label>Current Location <span className="req">*</span></label>
@@ -142,7 +156,7 @@ function App() {
                 <button type="submit" className="submit-btn" disabled={isSubmitting}>
                   {isSubmitting ? "Submitting..." : "Submit"}
                 </button>
-                <span className="clear-link" onClick={() => setFormData({name:'', contactNumber:'', teamName:'', location:''})}>
+                <span className="clear-link" onClick={() => setFormData({name:'', contactNumber:'', teamName:'', broker: '', location:''})}>
                   Clear form
                 </span>
               </div>
