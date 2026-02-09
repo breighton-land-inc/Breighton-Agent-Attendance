@@ -35,7 +35,7 @@ function App() {
     setIsSubmitting(true);
     
     try {
-      await fetch('https://script.google.com/macros/s/AKfycbyIFpN4JYj3aIifM0ewt7ngPZ8M6T9IwRjQ4v3CK9V8qOXy5g5NyF99XlIDYXvYAyVO/exec', {
+      await fetch('https://script.google.com/macros/s/AKfycbz3vEfz8Gctc99z8pfsRaJPt4f75fc2k0UsuvIdrQyNvnHp2aG5jR4PLIShHDlVbXbguw/exec', {
         method: 'POST',
         mode: 'no-cors', 
         headers: {
